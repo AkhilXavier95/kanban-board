@@ -2,18 +2,18 @@
 
 import { SearchOutlined } from "@ant-design/icons";
 import {
-  useCreateDemoPostMutation,
-  useDemoPostQuery,
-} from "@/hooks/queries/demo-post";
-import {
   Button,
   Card,
   Input,
-  Progress,
-  Segmented,
+  MutedText,
+  SectionHeading,
   Space,
-  Typography,
-} from "antd";
+} from "@/components/ui";
+import {
+  useCreateDemoPostMutation,
+  useDemoPostQuery,
+} from "@/hooks/queries/demo-post";
+import { Progress, Segmented, Typography } from "antd";
 
 export function AntDesignShowcase() {
   const cachedPost = useDemoPostQuery(1);
@@ -21,23 +21,20 @@ export function AntDesignShowcase() {
 
   return (
     <section className="space-y-4" aria-labelledby="antd-heading">
-      <h2
-        id="antd-heading"
-        className="font-heading text-xl font-semibold text-foreground"
-      >
+      <SectionHeading id="antd-heading" level={3}>
         Ant Design
-      </h2>
-      <p className="max-w-2xl text-neutral-600 dark:text-neutral-400">
-        Wired with{" "}
-        <code className="text-foreground">@ant-design/nextjs-registry</code> for
-        SSR styles and <code className="text-foreground">ConfigProvider</code>{" "}
-        themed to match your palette.
-      </p>
-      <Card className="border-border shadow-sm [&_.ant-card-body]:p-6">
-        <Space direction="vertical" size="middle" className="w-full max-w-xl">
+      </SectionHeading>
+      <MutedText>
+        UI from <code>@/components/ui</code> wraps Ant Design with shared
+        defaults. Wired with <code>@ant-design/nextjs-registry</code> for SSR
+        styles.
+      </MutedText>
+
+      <Card className="w-full max-w-xl">
+        <Space orientation="vertical" size="middle" className="w-full">
           <Space wrap size="middle">
             <Button type="primary">Primary</Button>
-            <Button>Default</Button>
+            <Button type="default">Default</Button>
             <Button danger type="primary">
               Primary danger
             </Button>
@@ -57,15 +54,13 @@ export function AntDesignShowcase() {
         </Space>
       </Card>
 
-      <Card
-        className="border-border shadow-sm [&_.ant-card-body]:p-6"
-        title="Axios + React Query"
-      >
-        <Space direction="vertical" size="middle" className="w-full max-w-xl">
-          <Typography.Text type="secondary">
-            GET uses the shared <code>api</code> client (no success toast by
-            default). POST shows a success toast via the response interceptor.
-            Errors show an error toast unless <code>skipErrorToast: true</code>.
+      <Card title="Axios + React Query" className="w-full max-w-xl">
+        <Space orientation="vertical" size="middle" className="w-full">
+          <Typography.Text className="!text-neutral-600 dark:!text-neutral-400">
+            GET uses the shared <code className="text-foreground">api</code>{" "}
+            client (no success toast by default). POST shows a success toast via
+            the response interceptor. Errors show an error toast unless{" "}
+            <code className="text-foreground">skipErrorToast: true</code>.
           </Typography.Text>
           <div>
             <Typography.Text strong>Cached title: </Typography.Text>
@@ -77,6 +72,7 @@ export function AntDesignShowcase() {
           </div>
           <Space wrap>
             <Button
+              type="default"
               onClick={() => cachedPost.refetch()}
               loading={cachedPost.isFetching}
             >
