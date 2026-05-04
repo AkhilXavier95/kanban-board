@@ -1,26 +1,156 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+  Design system (Tailwind v4 @theme)
+  Primary #2563EB · Secondary #6366F1 · Tertiary #BC4800 · Neutral #757681
+*/
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root {
+  --background: #fafafa;
+  --foreground: #17171a;
+  --surface: #ffffff;
+  --surface-muted: #f4f4f5;
+  --border: #e4e4e7;
+  --ring: #2563eb;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #0c0c0e;
+    --foreground: #f4f4f5;
+    --surface: #17171a;
+    --surface-muted: #25252a;
+    --border: #34343a;
+    --ring: #60a5fa;
   }
+}
+
+@theme inline {
+  /* Semantic */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  /* Primary — blue */
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #2563eb;
+  --color-primary-600: #1d4ed8;
+  --color-primary-700: #1e40af;
+  --color-primary-800: #1e3a8a;
+  --color-primary-900: #172554;
+  --color-primary-950: #0f172a;
+
+  /* Secondary — indigo */
+  --color-secondary-50: #eef2ff;
+  --color-secondary-100: #e0e7ff;
+  --color-secondary-200: #c7d2fe;
+  --color-secondary-300: #a5b4fc;
+  --color-secondary-400: #818cf8;
+  --color-secondary-500: #6366f1;
+  --color-secondary-600: #4f46e5;
+  --color-secondary-700: #4338ca;
+  --color-secondary-800: #3730a3;
+  --color-secondary-900: #312e81;
+  --color-secondary-950: #1e1b4b;
+
+  /* Tertiary — orange */
+  --color-tertiary-50: #fff7ed;
+  --color-tertiary-100: #ffedd5;
+  --color-tertiary-200: #fed7aa;
+  --color-tertiary-300: #fdba74;
+  --color-tertiary-400: #fb923c;
+  --color-tertiary-500: #bc4800;
+  --color-tertiary-600: #9a3b00;
+  --color-tertiary-700: #7c2f00;
+  --color-tertiary-800: #5c2400;
+  --color-tertiary-900: #3d1800;
+  --color-tertiary-950: #1f0c00;
+
+  /* Neutral — gray-violet */
+  --color-neutral-50: #f7f7f8;
+  --color-neutral-100: #ececed;
+  --color-neutral-200: #d9d9dc;
+  --color-neutral-300: #b4b4ba;
+  --color-neutral-400: #909099;
+  --color-neutral-500: #757681;
+  --color-neutral-600: #5d5e68;
+  --color-neutral-700: #4a4b53;
+  --color-neutral-800: #34343a;
+  --color-neutral-900: #25252a;
+  --color-neutral-950: #17171a;
+
+  /* Typography — Inter (body/label), Manrope (headlines) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-label: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-pill: 9999px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+@layer components {
+  .ds-btn {
+    @apply inline-flex h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium transition-colors;
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .ds-btn-primary {
+    @apply bg-primary-500 text-white hover:bg-primary-600 active:bg-primary-700;
+  }
+
+  .ds-btn-secondary {
+    @apply bg-neutral-100 text-neutral-900 hover:bg-neutral-200 active:bg-neutral-300;
+  }
+
+  .ds-btn-inverted {
+    @apply bg-neutral-900 text-white hover:bg-neutral-800 active:bg-neutral-950;
+  }
+
+  .ds-btn-outlined {
+    @apply border border-neutral-300 bg-transparent text-neutral-900 hover:bg-neutral-50 active:bg-neutral-100;
+  }
+
+  .ds-input {
+    @apply flex h-10 w-full max-w-md items-center gap-2 rounded-lg border border-neutral-200 bg-surface px-3 text-sm text-foreground placeholder:text-neutral-400;
+    @apply focus-within:border-primary-500 focus-within:ring-2 focus-within:ring-primary-500/20;
+  }
+
+  .ds-nav-pill {
+    @apply inline-flex items-center gap-1 rounded-pill border border-neutral-200 bg-surface p-1 shadow-sm;
+  }
+
+  .ds-nav-item {
+    @apply flex size-9 items-center justify-center rounded-pill text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-800;
+  }
+
+  .ds-nav-item-active {
+    @apply bg-primary-500 text-white hover:bg-primary-600 hover:text-white;
+  }
+
+  .ds-icon-btn {
+    @apply inline-flex size-9 items-center justify-center rounded-md transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  .ds-progress-track {
+    @apply h-2 w-full overflow-hidden rounded-pill bg-neutral-200;
+  }
+
+  .ds-progress-fill {
+    @apply h-full rounded-pill transition-all;
+  }
 }

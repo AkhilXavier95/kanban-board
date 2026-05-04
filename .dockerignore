@@ -1,0 +1,31 @@
+# Dependencies & build output
+node_modules
+.next
+out
+
+# Git & IDE
+.git
+.gitignore
+.cursor
+.idea
+.vscode
+
+# Env & secrets (inject at runtime / compose instead)
+.env
+.env.*
+!.env.example
+
+# Logs & caches
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+.eslintcache
+
+# Tests & misc
+coverage
+
+# Docker (avoid stale context)
+Dockerfile*
+docker-compose*.yml
+.dockerignore
