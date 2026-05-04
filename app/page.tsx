@@ -1,5 +1,6 @@
-import { SWATCH_CLASSES } from "@/constant/global";
+import { AntDesignShowcase } from "@/components/AntDesignShowcase";
 import { HomeIcon, PencilIcon, SearchIcon, UserIcon } from "@/components/Icons";
+import { SWATCH_CLASSES } from "@/constant/global";
 
 export default function Home() {
   return (
@@ -248,6 +249,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <AntDesignShowcase />
       </main>
     </div>
   );
