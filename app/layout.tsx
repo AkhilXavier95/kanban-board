@@ -3,6 +3,7 @@ import { AntdRegistry } from "@ant-design/nextjs-registry";
 import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/components/AppProviders";
+import { AppShell } from "@/components/layout/AppShell";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -30,11 +31,15 @@ export default function RootLayout({
       className={`${inter.variable} ${manrope.variable} h-full antialiased`}
     >
       <body
-        className="min-h-full flex flex-col font-sans"
+        className="flex min-h-dvh flex-col font-sans"
         suppressHydrationWarning
       >
         <AntdRegistry>
-          <AppProviders>{children}</AppProviders>
+          <div className="flex min-h-0 flex-1 flex-col">
+            <AppProviders>
+              <AppShell>{children}</AppShell>
+            </AppProviders>
+          </div>
         </AntdRegistry>
       </body>
     </html>

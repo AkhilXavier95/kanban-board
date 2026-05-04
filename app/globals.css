@@ -2,23 +2,33 @@
 
 /*
   Design system (Tailwind v4 @theme)
-  Primary #2563EB · Secondary #6366F1 · Tertiary #BC4800 · Neutral #757681
+  Brand: primary #2563EB · secondary #6366F1 · tertiary #BC4800 · neutral #757681
 */
 
 :root {
+  --brand-primary: #2563eb;
+  --brand-secondary: #6366f1;
+  --brand-tertiary: #bc4800;
+  --brand-neutral: #757681;
+
   --background: #fafafa;
   --foreground: #17171a;
   --surface: #ffffff;
-  --surface-muted: #f4f4f5;
+  --surface-muted: #ffffff;
   --border: #e4e4e7;
-  --ring: #2563eb;
+  --ring: var(--brand-primary);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0c0c0e;
+    --brand-primary: #2563eb;
+    --brand-secondary: #6366f1;
+    --brand-tertiary: #bc4800;
+    --brand-neutral: #757681;
+
+    --background: #fafafa;
     --foreground: #f4f4f5;
-    --surface: #17171a;
+    --surface: #ffffff;
     --surface-muted: #25252a;
     --border: #34343a;
     --ring: #60a5fa;
@@ -34,57 +44,63 @@
   --color-border: var(--border);
   --color-ring: var(--ring);
 
-  /* Primary — blue */
-  --color-primary-50: #eff6ff;
-  --color-primary-100: #dbeafe;
-  --color-primary-200: #bfdbfe;
-  --color-primary-300: #93c5fd;
-  --color-primary-400: #60a5fa;
-  --color-primary-500: #2563eb;
-  --color-primary-600: #1d4ed8;
-  --color-primary-700: #1e40af;
-  --color-primary-800: #1e3a8a;
-  --color-primary-900: #172554;
-  --color-primary-950: #0f172a;
+  /* Brand (single swatches — use primary/secondary/tertiary/neutral scales for steps) */
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-tertiary: var(--brand-tertiary);
+  --color-brand-neutral: var(--brand-neutral);
 
-  /* Secondary — indigo */
-  --color-secondary-50: #eef2ff;
-  --color-secondary-100: #e0e7ff;
-  --color-secondary-200: #c7d2fe;
-  --color-secondary-300: #a5b4fc;
-  --color-secondary-400: #818cf8;
-  --color-secondary-500: #6366f1;
-  --color-secondary-600: #4f46e5;
-  --color-secondary-700: #4338ca;
-  --color-secondary-800: #3730a3;
-  --color-secondary-900: #312e81;
-  --color-secondary-950: #1e1b4b;
+  /* Primary — ramp from --brand-primary (#2563EB) */
+  --color-primary-50: color-mix(in oklab, var(--brand-primary) 2%, white);
+  --color-primary-100: color-mix(in oklab, var(--brand-primary) 12%, white);
+  --color-primary-200: color-mix(in oklab, var(--brand-primary) 22%, white);
+  --color-primary-300: color-mix(in oklab, var(--brand-primary) 36%, white);
+  --color-primary-400: color-mix(in oklab, var(--brand-primary) 54%, white);
+  --color-primary-500: var(--brand-primary);
+  --color-primary-600: color-mix(in oklab, var(--brand-primary) 86%, black);
+  --color-primary-700: color-mix(in oklab, var(--brand-primary) 72%, black);
+  --color-primary-800: color-mix(in oklab, var(--brand-primary) 56%, black);
+  --color-primary-900: color-mix(in oklab, var(--brand-primary) 40%, black);
+  --color-primary-950: color-mix(in oklab, var(--brand-primary) 26%, black);
 
-  /* Tertiary — orange */
-  --color-tertiary-50: #fff7ed;
-  --color-tertiary-100: #ffedd5;
-  --color-tertiary-200: #fed7aa;
-  --color-tertiary-300: #fdba74;
-  --color-tertiary-400: #fb923c;
-  --color-tertiary-500: #bc4800;
-  --color-tertiary-600: #9a3b00;
-  --color-tertiary-700: #7c2f00;
-  --color-tertiary-800: #5c2400;
-  --color-tertiary-900: #3d1800;
-  --color-tertiary-950: #1f0c00;
+  /* Secondary — ramp from --brand-secondary (#6366F1) */
+  --color-secondary-50: color-mix(in oklab, var(--brand-secondary) 6%, white);
+  --color-secondary-100: color-mix(in oklab, var(--brand-secondary) 12%, white);
+  --color-secondary-200: color-mix(in oklab, var(--brand-secondary) 22%, white);
+  --color-secondary-300: color-mix(in oklab, var(--brand-secondary) 36%, white);
+  --color-secondary-400: color-mix(in oklab, var(--brand-secondary) 54%, white);
+  --color-secondary-500: var(--brand-secondary);
+  --color-secondary-600: color-mix(in oklab, var(--brand-secondary) 86%, black);
+  --color-secondary-700: color-mix(in oklab, var(--brand-secondary) 72%, black);
+  --color-secondary-800: color-mix(in oklab, var(--brand-secondary) 56%, black);
+  --color-secondary-900: color-mix(in oklab, var(--brand-secondary) 40%, black);
+  --color-secondary-950: color-mix(in oklab, var(--brand-secondary) 26%, black);
 
-  /* Neutral — gray-violet */
-  --color-neutral-50: #f7f7f8;
-  --color-neutral-100: #ececed;
-  --color-neutral-200: #d9d9dc;
-  --color-neutral-300: #b4b4ba;
-  --color-neutral-400: #909099;
-  --color-neutral-500: #757681;
-  --color-neutral-600: #5d5e68;
-  --color-neutral-700: #4a4b53;
-  --color-neutral-800: #34343a;
-  --color-neutral-900: #25252a;
-  --color-neutral-950: #17171a;
+  /* Tertiary — ramp from --brand-tertiary (#BC4800) */
+  --color-tertiary-50: color-mix(in oklab, var(--brand-tertiary) 6%, white);
+  --color-tertiary-100: color-mix(in oklab, var(--brand-tertiary) 12%, white);
+  --color-tertiary-200: color-mix(in oklab, var(--brand-tertiary) 22%, white);
+  --color-tertiary-300: color-mix(in oklab, var(--brand-tertiary) 36%, white);
+  --color-tertiary-400: color-mix(in oklab, var(--brand-tertiary) 54%, white);
+  --color-tertiary-500: var(--brand-tertiary);
+  --color-tertiary-600: color-mix(in oklab, var(--brand-tertiary) 86%, black);
+  --color-tertiary-700: color-mix(in oklab, var(--brand-tertiary) 72%, black);
+  --color-tertiary-800: color-mix(in oklab, var(--brand-tertiary) 56%, black);
+  --color-tertiary-900: color-mix(in oklab, var(--brand-tertiary) 40%, black);
+  --color-tertiary-950: color-mix(in oklab, var(--brand-tertiary) 26%, black);
+
+  /* Neutral — ramp from --brand-neutral (#757681) */
+  --color-neutral-50: color-mix(in oklab, var(--brand-neutral) 5%, white);
+  --color-neutral-100: color-mix(in oklab, var(--brand-neutral) 11%, white);
+  --color-neutral-200: color-mix(in oklab, var(--brand-neutral) 20%, white);
+  --color-neutral-300: color-mix(in oklab, var(--brand-neutral) 34%, white);
+  --color-neutral-400: color-mix(in oklab, var(--brand-neutral) 52%, white);
+  --color-neutral-500: var(--brand-neutral);
+  --color-neutral-600: color-mix(in oklab, var(--brand-neutral) 88%, black);
+  --color-neutral-700: color-mix(in oklab, var(--brand-neutral) 74%, black);
+  --color-neutral-800: color-mix(in oklab, var(--brand-neutral) 58%, black);
+  --color-neutral-900: color-mix(in oklab, var(--brand-neutral) 42%, black);
+  --color-neutral-950: color-mix(in oklab, var(--brand-neutral) 28%, black);
 
   /* Typography — Inter (body/label), Manrope (headlines) */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
